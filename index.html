@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Agendamento da Casa</title>
+<style>
+:root{--blue:#0a5bd6;--navy:#0b2a5b;--sky:#e8f1ff;--green:#17b26a;--ink:#14213d;--mut:#5b6b86;--bad:#d64545;--bd:#d6e2f5}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#f6f9ff}
+h1,h2{margin:0;line-height:1.1}button,input,select,textarea{font:inherit}
+.btn{background:linear-gradient(135deg,var(--blue),#2a7bff);color:#fff;border:0;padding:14px 26px;border-radius:999px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(10,91,214,.3);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(10,91,214,.4)}.btn:active{transform:scale(.97)}.btn.g{background:var(--green);box-shadow:0 6px 16px rgba(23,178,106,.3)}.btn.s{padding:7px 13px;font-size:13px;box-shadow:none}.btn.o{background:#fff;color:var(--blue);border:1px solid var(--bd);box-shadow:none}.btn.r{background:var(--bad);box-shadow:none}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;max-width:1100px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 20px 40px;min-height:100vh}
+.hero h1{font-size:clamp(38px,6vw,64px);color:var(--navy)}.hero p{font-size:18px;color:var(--mut);line-height:1.55;margin:16px 0 26px;max-width:46ch}
+.pic{border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(11,42,91,.25)}.pic svg{display:block;width:100%;height:auto}
+.links{margin-top:18px;font-size:14px}.links a{color:var(--blue);cursor:pointer;margin-right:16px}
+footer{text-align:center;padding:20px;font-size:12px;color:var(--mut)}footer a{color:inherit}
+dialog{border:0;border-radius:20px;padding:0;width:min(520px,calc(100vw - 20px));max-height:92vh;box-shadow:0 30px 80px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(11,42,91,.55)}
+.in{padding:20px}.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.dh h2{font-size:24px;color:var(--navy)}.x{border:0;background:var(--sky);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ch button{border:1px solid var(--bd);background:#fff;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cg i{font-style:normal;text-align:center;font-size:12px;color:var(--mut);padding:4px 0}
+.cg button{aspect-ratio:1;border:1px solid transparent;border-radius:12px;background:#fff;cursor:pointer;font-weight:600;color:var(--ink);transition:background .15s,transform .15s;position:relative;padding:0;min-height:40px}
+.cg button:hover:not(:disabled){background:var(--sky);transform:scale(1.06)}.cg button:disabled{color:#b8c3d6;background:transparent;cursor:not-allowed;text-decoration:line-through}
+.cg button.sel{background:var(--blue);color:#fff}.cg button.today{border-color:var(--green)}.cg button.blk{background:#fdecec;color:var(--bad);text-decoration:none}.cg button small{display:block;font-size:10px;font-weight:700;color:var(--green)}.cg button.sel small{color:#fff}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 0}input,select,textarea{width:100%;margin-top:5px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}.err{color:var(--bad);font-size:14px;min-height:1.2em}.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{font-size:46px;color:var(--green)}.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--sky);color:var(--blue)}.tag.approved{background:#dcf7e9;color:#0c7a47}.tag.rejected,.tag.cancelled{background:#fdecec;color:var(--bad)}
+#adm{max-width:1000px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}.bar h1{font-size:28px;color:var(--navy)}
+.tabs{display:flex;gap:6px;margin-bottom:14px}.tabs button{border:1px solid var(--bd);background:#fff;padding:9px 16px;border-radius:99px;cursor:pointer;font-weight:600}.tabs button.on{background:var(--navy);color:#fff}
+.row{background:#fff;border:1px solid var(--bd);border-left:5px solid var(--blue);border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;align-items:center;line-height:1.6}
+.row.approved{border-left-color:var(--green)}.row.rejected,.row.cancelled{border-left-color:var(--bad);opacity:.75}.acts{display:flex;gap:6px;flex-wrap:wrap}.card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px;max-width:380px;margin:12vh auto}
+.row a{color:var(--blue)}@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:20px}.pic{order:-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="pub"><section class="hero"><div><h1>Agendamento da Casa</h1>
+<p>Quer curtir um dia de piscina com a gente? Escolha uma data que fique boa para você, diga quantas pessoas vão e reserve seu horário em poucos toques. Vai ser um prazer receber vocês!</p>
+<button class="btn" id="go">Agendar minha visita</button><div class="links" id="mineL" hidden><a id="mine">Ver minhas solicitações</a></div></div>
+<div class="pic"><svg viewBox="0 0 640 440" role="img" aria-label="Casa moderna com piscina"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa8ff"/><stop offset="1" stop-color="#dff0ff"/></linearGradient><linearGradient id="pw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#31d0e8"/><stop offset="1" stop-color="#0a8fd6"/></linearGradient></defs>
+<rect width="640" height="440" fill="url(#sk)"/><circle cx="540" cy="80" r="38" fill="#fff6c8"/><ellipse cx="150" cy="90" rx="60" ry="16" fill="#fff" opacity=".8"/><ellipse cx="400" cy="60" rx="50" ry="12" fill="#fff" opacity=".7"/>
+<rect y="290" width="640" height="150" fill="#5fcf8a"/><rect x="70" y="160" width="330" height="150" fill="#fff"/><rect x="50" y="140" width="370" height="26" fill="#0b2a5b"/><rect x="250" y="190" width="150" height="120" fill="#cfe6ff"/><rect x="90" y="190" width="120" height="70" fill="#cfe6ff"/><rect x="148" y="190" width="4" height="70" fill="#fff"/><rect x="300" y="190" width="4" height="120" fill="#fff"/><rect x="90" y="270" width="120" height="40" fill="#17b26a" opacity=".85"/>
+<path d="M40 340 H600 L560 420 H80 Z" fill="#e8f1ff"/><path d="M60 350 H580 L548 412 H92 Z" fill="url(#pw)"/><path d="M130 372q25-12 50 0t50 0 50 0 50 0 50 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/><path d="M330 394q25-12 50 0t50 0 50 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>
+<rect x="500" y="200" width="8" height="100" fill="#8a5a2b"/><path d="M504 204q-50-30-80-5 40-12 80 5zM504 204q50-30 80-5-40-12-80 5zM504 204q-20-50-50-50 30 6 50 50zM504 204q20-50 50-50-30 6-50 50z" fill="#17b26a"/></svg></div></section>
+<footer>Anfitrião? <a href="#admin">Acesso administrativo</a></footer></main>
+<main id="adm" hidden></main><dialog id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+const sb=supabase.createClient(SB_URL,SB_KEY),$=s=>document.querySelector(s),dlg=$('#dlg');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const br=s=>s.split('-').reverse().join('/'),HRS=Array.from({length:11},(_,i)=>String(i+9).padStart(2,'0')+':00');
+const MN='Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' '),SL={pending:'Pendente',approved:'Aprovado',rejected:'Recusado',cancelled:'Cancelado'};
+const wa=p=>{const d=p.replace(/\D/g,'');return 'https://wa.me/'+(d.length<=11?'55'+d:d)};
+const msgErr=e=>/slot_taken/.test(e.message)?'Esse horário acabou de ser reservado. Escolha outro.':/blocked/.test(e.message)?'Essa data não está disponível.':/past_date/.test(e.message)?'Escolha uma data a partir de hoje.':'Não foi possível concluir. Tente novamente.';
+/* calendário genérico: f.day(ds)->{off,cls,html}, f.pick(ds) */
+function cal(host,st,f){const t=iso(new Date()),first=new Date(st.y,st.m,1),n=new Date(st.y,st.m+1,0).getDate();
+host.innerHTML=`<div class="ch"><button type="button" data-d="-1" aria-label="Mês anterior">‹</button><b>${MN[st.m]} ${st.y}</b><button type="button" data-d="1" aria-label="Próximo mês">›</button></div><div class="cg">${'DSTQQSS'.split('').map(x=>`<i>${x}</i>`).join('')}${'<span></span>'.repeat(first.getDay())}${Array.from({length:n},(_,i)=>{const ds=st.y+'-'+String(st.m+1).padStart(2,'0')+'-'+String(i+1).padStart(2,'0'),r=f.day(ds);return `<button type="button" data-ds="${ds}" class="${r.cls||''} ${ds==st.sel?'sel':''} ${ds==t?'today':''}" ${r.off?'disabled':''}>${i+1}${r.html||''}</button>`}).join('')}</div>`;
+host.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){st.m+=+b.dataset.d;if(st.m<0){st.m=11;st.y--}if(st.m>11){st.m=0;st.y++}cal(host,st,f)}else if(b.dataset.ds){st.sel=b.dataset.ds;cal(host,st,f);f.pick(b.dataset.ds)}}}
+/* ---------- público ---------- */
+let AV={blocked:new Set(),booked:{}};const mineTokens=()=>JSON.parse(localStorage.getItem('visitas')||'[]');
+function showMine(){$('#mineL').hidden=!mineTokens().length}
+async function loadAv(){const t=new Date(),e=new Date(t.getTime()+365*864e5),{data,error}=await sb.rpc('availability',{d1:iso(t),d2:iso(e)});if(error)throw error;AV={blocked:new Set(),booked:{}};data.forEach(r=>{if(r.kind=='blocked')AV.blocked.add(r.day);else(AV.booked[r.day]??=new Set()).add(r.t.slice(0,5))})}
+async function openBook(){dlg.innerHTML='<div class="in"><p>Carregando datas…</p></div>';dlg.showModal();
+try{await loadAv()}catch(e){dlg.innerHTML='<div class="in"><p class="err">Não consegui carregar o calendário. Verifique a conexão.</p><button class="btn" onclick="dlg.close()">Fechar</button></div>';return}
+dlg.innerHTML=`<div class="in"><div class="dh"><h2>Escolha o dia</h2><button class="x" aria-label="Fechar" onclick="dlg.close()">✕</button></div><div id="cal"></div>
+<form id="f" hidden><p id="sd" style="font-weight:700;color:var(--blue)"></p><label>Horário de chegada<select name="t" required></select></label><label>Seu nome<input name="n" required minlength="2" maxlength="80" autocomplete="name"></label>
+<div class="f2"><label>Telefone / WhatsApp<input name="p" type="tel" required minlength="8" maxlength="20" autocomplete="tel"></label><label>Quantas pessoas?<input name="g" type="number" min="1" max="30" value="2" required></label></div>
+<label>Observação (opcional)<textarea name="o" maxlength="300" rows="2"></textarea></label><p class="err" id="er"></p><button class="btn g" style="width:100%">Confirmar agendamento</button></form></div>`;
+const today=iso(new Date()),d=new Date(),st={y:d.getFullYear(),m:d.getMonth(),sel:null},f=$('#f');
+cal($('#cal'),st,{day:ds=>{const full=(AV.booked[ds]?.size||0)>=HRS.length;return{off:ds<today||AV.blocked.has(ds)||full,cls:AV.blocked.has(ds)?'blk':''}},pick:ds=>{f.hidden=false;$('#sd').textContent='Dia '+br(ds);f.t.innerHTML=HRS.map(h=>`<option ${AV.booked[ds]?.has(h)?'disabled':''}>${h}</option>`).join('');f.dataset.ds=ds;f.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+f.onsubmit=async e=>{e.preventDefault();$('#er').textContent='';const b=f.querySelector('button');b.disabled=true;
+const{data,error}=await sb.rpc('create_booking',{p_name:f.n.value,p_phone:f.p.value,p_date:f.dataset.ds,p_time:f.t.value,p_guests:+f.g.value,p_note:f.o.value||null});b.disabled=false;
+if(error){$('#er').textContent=msgErr(error);loadAv().then(()=>cal($('#cal'),st,{day:ds=>({off:ds<today||AV.blocked.has(ds)||(AV.booked[ds]?.size||0)>=HRS.length}),pick:()=>{}}));return}
+localStorage.setItem('visitas',JSON.stringify([...mineTokens(),data[0].token]));showMine();
+dlg.innerHTML=`<div class="in" style="text-align:center"><div class="ok">✔</div><h2>Solicitação enviada!</h2><p>Recebemos seu pedido para <b>${br(f.dataset.ds)} às ${esc(f.t.value)}</b>. O anfitrião vai analisar e responder pelo WhatsApp informado.</p><button class="btn" onclick="dlg.close()">Fechar</button></div>`}}
+async function openMine(){dlg.innerHTML='<div class="in"><div class="dh"><h2>Minhas solicitações</h2><button class="x" aria-label="Fechar" onclick="dlg.close()">✕</button></div><div id="ml">Carregando…</div></div>';dlg.showModal();
+const rows=[];for(const t of mineTokens()){const{data}=await sb.rpc('my_booking',{p_token:t});if(data?.[0])rows.push({t,...data[0]})}
+$('#ml').innerHTML=rows.map(r=>`<div class="row"><div><b>${br(r.visit_date)} às ${r.visit_time.slice(0,5)}</b> · ${r.guests} pessoa(s)<br><span class="tag ${r.status}">${SL[r.status]}</span></div>${['pending','approved'].includes(r.status)?`<button class="btn s r" data-c="${r.t}">Cancelar</button>`:''}</div>`).join('')||'Nenhuma solicitação neste aparelho.';
+$('#ml').onclick=async e=>{const t=e.target.dataset.c;if(t&&confirm('Cancelar esta visita?')){await sb.rpc('cancel_booking',{p_token:t});openMine()}}}
+$('#go').onclick=openBook;$('#mine').onclick=openMine;showMine();
+/* ---------- administrador ---------- */
+let B=[],BL=[],tab='list',ac={y:new Date().getFullYear(),m:new Date().getMonth(),sel:null};
+const A=$('#adm');
+function login(msg=''){A.innerHTML=`<form class="card" id="lf"><h2 style="color:var(--navy)">Área do anfitrião</h2><label>E-mail<input name="e" type="email" required autocomplete="username"></label><label>Senha<input name="s" type="password" required autocomplete="current-password"></label><p class="err" id="le">${esc(msg)}</p><button class="btn" style="width:100%">Entrar</button><p style="text-align:center"><a href="#">← Voltar ao site</a></p></form>`;
+$('#lf').onsubmit=async e=>{e.preventDefault();const f=e.target,{error}=await sb.auth.signInWithPassword({email:f.e.value,password:f.s.value});if(error)$('#le').textContent='E-mail ou senha incorretos.';else admin()}}
+async function admin(){$('#pub').hidden=true;A.hidden=false;const{data:{session}}=await sb.auth.getSession();if(!session)return login();
+const{data:me}=await sb.from('admins').select('user_id').maybeSingle();if(!me){await sb.auth.signOut();return login('Esta conta não tem permissão de administrador.')}load()}
+async function load(){const[a,b]=await Promise.all([sb.from('bookings').select('*').order('visit_date').order('visit_time'),sb.from('blocked_dates').select('*').order('day')]);B=a.data||[];BL=b.data||[];draw()}
+const row=b=>`<article class="row ${b.status}"><div><b>${esc(b.name)}</b> <span class="tag ${b.status}">${SL[b.status]}</span><br>${br(b.visit_date)} às ${b.visit_time.slice(0,5)} · ${b.guests} pessoa(s)<br><a href="${wa(b.phone)}" target="_blank" rel="noopener">${esc(b.phone)}</a>${b.note?`<br><small>“${esc(b.note)}”</small>`:''}</div><div class="acts">${b.status=='pending'?`<button class="btn s g" data-a="approved" data-i="${b.id}">Aprovar</button><button class="btn s r" data-a="rejected" data-i="${b.id}">Recusar</button>`:''}${['pending','approved'].includes(b.status)?`<button class="btn s o" data-a="cancelled" data-i="${b.id}">Cancelar</button>`:''}<button class="btn s o" data-e="${b.id}">Editar</button></div></article>`;
+function draw(){const pend=B.filter(b=>b.status=='pending').length;
+A.innerHTML=`<div class="bar"><h1>Painel de visitas</h1><div><button class="btn s o" id="rf">Atualizar</button> <button class="btn s o" id="lo">Sair</button></div></div><div class="tabs"><button data-t="list" class="${tab=='list'?'on':''}">Agendamentos${pend?` (${pend} novos)`:''}</button><button data-t="cal" class="${tab=='cal'?'on':''}">Calendário</button></div><div id="tb"></div>`;
+if(tab=='list'){const up=iso(new Date());$('#tb').innerHTML=B.map(b=>b).sort((a,b)=>(a.status=='pending'?0:1)-(b.status=='pending'?0:1)||a.visit_date.localeCompare(b.visit_date)).map(row).join('')||'<p>Nenhum agendamento ainda.</p>'}
+else{$('#tb').innerHTML='<div class="card" style="margin:0 0 14px;max-width:520px"><div id="ac"></div></div><div id="dd"></div>';
+const f={day:ds=>{const n=B.filter(b=>b.visit_date==ds&&['pending','approved'].includes(b.status)).length;return{off:false,cls:BL.some(x=>x.day==ds)?'blk':'',html:n?`<small>${n}</small>`:''}},pick:ds=>dayInfo(ds)};cal($('#ac'),ac,f);if(ac.sel)dayInfo(ac.sel)}}
+function dayInfo(ds){const blk=BL.find(x=>x.day==ds),l=B.filter(b=>b.visit_date==ds);
+$('#dd').innerHTML=`<h2 style="color:var(--navy);font-size:20px;margin:6px 0 10px">${br(ds)}</h2>${blk?`<p>🚫 Bloqueado${blk.reason?': '+esc(blk.reason):''} <button class="btn s o" data-ub="${ds}">Desbloquear</button></p>`:`<p><input id="rs" placeholder="Motivo (opcional)" style="max-width:260px;display:inline-block"> <button class="btn s r" data-bl="${ds}">Bloquear data</button></p>`}${l.map(row).join('')||'<p>Sem agendamentos neste dia.</p>'}`}
+A.onclick=async e=>{const d=e.target.dataset;if(d.t){tab=d.t;draw()}
+else if(e.target.id=='lo'){await sb.auth.signOut();login()}else if(e.target.id=='rf')load()
+else if(d.a){if(d.a=='cancelled'&&!confirm('Cancelar esta reserva?'))return;await sb.from('bookings').update({status:d.a}).eq('id',d.i);await load()}
+else if(d.e)editB(B.find(b=>b.id==d.e))
+else if(d.bl){await sb.from('blocked_dates').insert({day:d.bl,reason:$('#rs').value||null});await load()}
+else if(d.ub){await sb.from('blocked_dates').delete().eq('day',d.ub);await load()}}
+function editB(b){dlg.innerHTML=`<form class="in" id="ef"><div class="dh"><h2>Editar</h2><button type="button" class="x" onclick="dlg.close()">✕</button></div><label>Nome<input name="n" required value="${esc(b.name)}"></label><label>Telefone<input name="p" required value="${esc(b.phone)}"></label><div class="f2"><label>Data<input name="d" type="date" required value="${b.visit_date}"></label><label>Horário<select name="t">${HRS.map(h=>`<option ${h==b.visit_time.slice(0,5)?'selected':''}>${h}</option>`).join('')}</select></label></div><label>Pessoas<input name="g" type="number" min="1" max="30" value="${b.guests}"></label><label>Observação<textarea name="o" maxlength="300">${esc(b.note||'')}</textarea></label><p class="err" id="ee"></p><button class="btn g" style="width:100%">Salvar</button></form>`;dlg.showModal();
+$('#ef').onsubmit=async e=>{e.preventDefault();const f=e.target,{error}=await sb.from('bookings').update({name:f.n.value,phone:f.p.value,visit_date:f.d.value,visit_time:f.t.value,guests:+f.g.value,note:f.o.value||null}).eq('id',b.id);if(error)$('#ee').textContent=/duplicate|unique/.test(error.message)?'Já existe visita ativa nesse horário.':'Erro ao salvar.';else{dlg.close();load()}}}
+function route(){if(location.hash=='#admin')admin();else{A.hidden=true;$('#pub').hidden=false}}
+addEventListener('hashchange',route);route();
+</script></body></html>
